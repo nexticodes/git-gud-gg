@@ -45,6 +45,8 @@ Run from the repo root (scripts delegate to `apps/web` via `pnpm --filter web`):
 
 `turbopack.root` is pinned in `apps/web/next.config.ts` to the monorepo root so Next doesn't misdetect a stray lockfile in the user's home dir.
 
+Operational details — where the DB lives, how to access it (Prisma Studio / GUI / psql), and setup/teardown/destruction steps — are in [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
 ## Prisma (v7) specifics
 
 - Schema: `apps/web/prisma/schema.prisma`. CLI config + datasource URL live in `apps/web/prisma.config.ts` (loads `.env` via `dotenv`), not in the schema's `datasource` block.
