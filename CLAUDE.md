@@ -10,7 +10,7 @@ GitGud.GG is a web app for tracking Apex Legends match history and per-match imp
 
 - **Phase 0 — Scaffold: DONE.** pnpm monorepo with a Next.js app in `apps/web`.
 - **Phase 1 — Data model (Postgres + Prisma): CODE DONE, migration pending a DB URL.** Schema + client + singleton written and building; the initial `prisma migrate` needs a real `DATABASE_URL` (Neon/Vercel/local).
-- **Phase 2 — Auth (Auth.js + Google): NOT STARTED.**
+- **Phase 2 — Auth (Auth.js + Google): CODE DONE, needs credentials.** NextAuth v5 with Google + Prisma adapter, JWT sessions. Edge-safe split: `src/auth.config.ts` (shared) + `src/auth.ts` (adds adapter) + `src/proxy.ts` (route protection via the `authorized` callback; Next 16 renamed `middleware`→`proxy`) + `src/app/api/auth/[...nextauth]/route.ts`. Session augmented with `user.id` (`src/types/next-auth.d.ts`). Needs `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`; Google redirect URI is `/api/auth/callback/google`.
 - **Phase 3 — Feature port: groundwork DONE, wiring pending auth+DB.** Reference data ported to typed TS (`src/lib/apex/`). Domain/data-access layer done (`src/lib/validation.ts`, `stats.ts`, `matches.ts`, `notes.ts`) — validated, ownership-enforcing, derived stats. Remaining: Server Actions that call `auth()` + the UI (need Phases 1 migration and 2 auth).
 - **Phase 4 — UI in Tailwind: NOT STARTED.**
 - **Phase 5 — Tests (Vitest/Playwright) + Vercel deploy: NOT STARTED.**
