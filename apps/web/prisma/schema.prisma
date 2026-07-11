@@ -1,0 +1,130 @@
+// GitGud.GG data model — PostgreSQL via Prisma.
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth v5) adapter models — included now so Phase 2 auth wiring
+// needs no schema change. See https://authjs.dev/getting-started/adapters/prisma
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+
+  accounts Account[]
+  sessions Session[]
+
+  // Domain relations
+  matches Match[] // matches this user owns
+  notes   Note[] // notes this user authored
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Domain models
+//
+// NOTE: user aggregate stats (total kills/deaths, KDR, games played) are
+// intentionally NOT stored here. They are DERIVED at read time via Prisma
+// aggregates over a user's matches. The legacy app hand-maintained these
+// columns and they drifted — deriving them removes that entire bug class.
+// ---------------------------------------------------------------------------
+
+model Match {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kills     Int
+  deaths    Int
+  placement Int? // null unless recorded; a win implies placement 1
+  win       Boolean @default(false)
+
+  // Reference data is resolved in-app from these names to display/icon paths;
+  // we store only the canonical names, not the derivable icon paths.
+  characterName String // e.g. "wraith"
+  weapons       String[] // canonical weapon names (typically two)
+
+  notes Note[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Note {
+  id         String   @id @default(cuid())
+  category   Category
+  content    String
+  importance Int?
+
+  matchId String
+  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  postedById String
+  postedBy   User   @relation(fields: [postedById], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([matchId])
+  @@index([postedById])
+}
+
+enum Category {
+  Positioning
+  Mechanics
+  Communication
+}
