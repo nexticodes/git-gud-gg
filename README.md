@@ -1,45 +1,30 @@
 # GitGud.GG
------------
-## Overview
------------
 
-This project is a browser-based Note taking tracking application that allows Users to post and keep track of their match history for a game they want to improve on – in this case, it’s for the game called Apex Legends. This simple CRUD Note-taking app utilizes Node.js (Express) and MongoDB as well as HTML/CSS/JS.
+A web app for tracking Apex Legends match history and per-match improvement notes — log your games (kills, placement, character, loadout), attach notes to work on, and watch your stats.
 
+> **Status:** being rebuilt from a 2021 Express/EJS/MongoDB app onto a modern TypeScript stack. The original app is preserved on the `legacy-express` branch.
 
-[Click here to access the site!](https://git-gud-gg.herokuapp.com/)
+## Stack
 
-## Screenshots
----
-|Splash / Login                    |  Match Index                   | 
-|:------------------------:|:-------------:             |
-![splash page](public/images/assets/screenshots/login.png)  |  ![match-index](public/images/assets/screenshots/all-matches.png) |
+Next.js (App Router) · React · TypeScript · PostgreSQL + Prisma · Auth.js (Google) · Tailwind CSS · pnpm monorepo.
 
----
-| Match Detail 1 |  Match Detail  | 
-|:--------:|:-----------:|
-|![Match Details](public/images/assets/screenshots/my-match-details.png) | ![Match Details 2](public/images/assets/screenshots/match-details-2.png)  |
+## Getting started
 
----
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+```
 
-|  Add New Match Form  |  User Profile   |
-|:------------------------:|:-------------:|
-![Add Match](public/images/assets/screenshots/new-matches.png)  |  ![User Profile](public/images/assets/screenshots/user-profile.png)
+Other scripts: `pnpm build`, `pnpm lint`.
 
+## Layout
 
+```
+apps/web/     Next.js application
+packages/     shared packages (future)
+```
 
-## Technologies Used
----
-Back-end: Node.JS, Express, MongoDB, Mongoose
-Front-end: HTML, CSS, JavaScript, EJS.
+See [CLAUDE.md](CLAUDE.md) for architecture, migration status, and contributor guidance.
 
 ---
-
-### What's Next?
-- AAU, I should be able to delete the notes that I have posted.
-
-### Known Bugs?
-- Other than the alignments, none.
-
-
----
-All rights reserved. Ernest Bruno 2021.
+Ernest Bruno.

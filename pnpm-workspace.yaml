@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Build scripts we don't auto-run on install (pnpm 10 gates these for safety).
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
