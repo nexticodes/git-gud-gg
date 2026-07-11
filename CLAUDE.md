@@ -11,7 +11,7 @@ GitGud.GG is a web app for tracking Apex Legends match history and per-match imp
 - **Phase 0 — Scaffold: DONE.** pnpm monorepo with a Next.js app in `apps/web`.
 - **Phase 1 — Data model (Postgres + Prisma): CODE DONE, migration pending a DB URL.** Schema + client + singleton written and building; the initial `prisma migrate` needs a real `DATABASE_URL` (Neon/Vercel/local).
 - **Phase 2 — Auth (Auth.js + Google): NOT STARTED.**
-- **Phase 3 — Feature port (matches / notes / users / reference data): NOT STARTED.**
+- **Phase 3 — Feature port: groundwork DONE, wiring pending auth+DB.** Reference data ported to typed TS (`src/lib/apex/`). Domain/data-access layer done (`src/lib/validation.ts`, `stats.ts`, `matches.ts`, `notes.ts`) — validated, ownership-enforcing, derived stats. Remaining: Server Actions that call `auth()` + the UI (need Phases 1 migration and 2 auth).
 - **Phase 4 — UI in Tailwind: NOT STARTED.**
 - **Phase 5 — Tests (Vitest/Playwright) + Vercel deploy: NOT STARTED.**
 
