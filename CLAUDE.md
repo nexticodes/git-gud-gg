@@ -13,7 +13,7 @@ GitGud.GG is a web app for tracking Apex Legends match history and per-match imp
 - **Phase 2 — Auth (Auth.js + Google): CODE DONE, needs credentials.** NextAuth v5 with Google + Prisma adapter, JWT sessions. Edge-safe split: `src/auth.config.ts` (shared) + `src/auth.ts` (adds adapter) + `src/proxy.ts` (route protection via the `authorized` callback; Next 16 renamed `middleware`→`proxy`) + `src/app/api/auth/[...nextauth]/route.ts`. Session augmented with `user.id` (`src/types/next-auth.d.ts`). Needs `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`; Google redirect URI is `/api/auth/callback/google`.
 - **Phase 3 — Feature port: CODE DONE (unverified vs live DB).** Reference data (`src/lib/apex/`), data layer (`src/lib/{validation,stats,matches,notes,users}.ts`), and Server Actions (`src/app/actions/`) that call `auth()`, validate with Zod, and mutate with ownership checks.
 - **Phase 4 — UI in Tailwind: CODE DONE (unverified vs live DB).** All screens built: splash/sign-in (`/`), match index (`/matches`), new/edit forms, match detail with notes (`/matches/[id]`), user profile (`/users/[id]`). Components in `src/components/`. Dark theme with red accent in `globals.css`. `<img>` used for icons/avatars (each with an inline eslint-disable).
-- **Phase 5 — Tests (Vitest/Playwright) + Vercel deploy: NOT STARTED.**
+- **Phase 5 — Tests + deploy: STARTED.** Vitest wired up; 13 unit tests passing for the pure logic (`src/lib/apex/*.test.ts`, `src/lib/validation.test.ts`). Remaining: Playwright E2E (needs a running app + DB) and Vercel deploy.
 
 The original Express app is preserved on the **`legacy-express`** git branch (not in the working tree). Consult it for domain logic when porting: `controllers/` (match/note/user logic), `models/` (schemas), and `public/javascripts/getCharInfo.js` + `getWeaponsInfo.js` (character/weapon → icon lookup).
 
@@ -41,7 +41,7 @@ Run from the repo root (scripts delegate to `apps/web` via `pnpm --filter web`):
 - `pnpm dev` — Next dev server (Turbopack).
 - `pnpm build` — production build (also runs `tsc` typecheck).
 - `pnpm lint` — ESLint (eslint-config-next, flat config).
-- No test runner is wired up yet (Phase 5).
+- `pnpm --filter web test` — Vitest unit tests (`*.test.ts`); `test:watch` for watch mode. Currently covers the pure logic (reference data, Zod schemas). E2E (Playwright) not yet added.
 
 `turbopack.root` is pinned in `apps/web/next.config.ts` to the monorepo root so Next doesn't misdetect a stray lockfile in the user's home dir.
 

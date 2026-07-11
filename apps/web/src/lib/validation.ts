@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Category } from "@/generated/prisma/client";
+import { Category } from "@/generated/prisma/enums";
 import { CHARACTERS } from "@/lib/apex/characters";
 import { WEAPONS } from "@/lib/apex/weapons";
 
